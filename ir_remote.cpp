@@ -195,7 +195,7 @@ static bool irDeleteSignal(int signalIndex) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 static void irHardwareInit() {
-    if (!irrecv) irrecv = new IRrecv(IR_RX_PIN, 1024, 15, true);
+    if (!irrecv) irrecv = new IRrecv(IR_RX_PIN, 512, 15, false);
     if (!irsend) irsend = new IRsend(IR_TX_PIN);
     irsend->begin();
 }
