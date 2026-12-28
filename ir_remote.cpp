@@ -23,11 +23,11 @@
 #include <IRsend.h>
 #include <IRutils.h>
 #include <SD.h>
-#include "skull_bg.h"
 
 #include "utils.h"
 #include "shared.h"
 #include "ir_remote.h"
+#include "skull_bg.h"
 
 static const char *IR_DIR  = "/ir";
 static const char *IR_FILE = "/ir/captures.ir";
@@ -286,7 +286,7 @@ static void irCaptureFlow() {
 // ═══════════════════════════════════════════════════════════════════════════
 
 static void irListFlow() {
-    static char names[IR_MAX_LISTED][32];
+    char names[IR_MAX_LISTED][32];
     bool deleteMode = false;
 
     while (true) {
