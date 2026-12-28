@@ -51,6 +51,7 @@
 #include "loot_manager.h"
 #include "rfid_attacks.h"
 #include "jam_detect.h"
+#include "ir_remote.h"
 
 // ═══════════════════════════════════════════════════════════════════════════
 // GLOBAL OBJECTS
@@ -283,13 +284,20 @@ const unsigned char *sigint_submenu_icons[sigint_NUM_SUBMENU_ITEMS] = {
 };
 
 // Tools Submenu - 6 items
+#ifdef NMRF_HAT
+const int tools_NUM_SUBMENU_ITEMS = 7;
+#else
 const int tools_NUM_SUBMENU_ITEMS = 6;
+#endif
 const char *tools_submenu_items[tools_NUM_SUBMENU_ITEMS] = {
     "Serial Monitor",
     "Update Firmware",
     "Touch Calibrate",
     "GPS",
     "Radio Test",
+#ifdef NMRF_HAT
+    "IR Remote",
+#endif
     "Back to Main Menu"
 };
 
@@ -299,6 +307,9 @@ const unsigned char *tools_submenu_icons[tools_NUM_SUBMENU_ITEMS] = {
     bitmap_icon_stat,
     bitmap_icon_antenna,
     bitmap_icon_signal,
+#ifdef NMRF_HAT
+    bitmap_icon_signal,
+#endif
     bitmap_icon_go_back
 };
 
@@ -1743,7 +1754,7 @@ void handleToolsSubmenuTouch() {
             delay(200);
             waitForTouchRelease();
 
-            if (current_submenu_index == 5) { // Back
+            if (current_submenu_index == active_submenu_size - 1) { // Back
                 returnToMainMenu();
                 return;
             }
@@ -1768,6 +1779,16 @@ void handleToolsSubmenuTouch() {
                 returnToSubmenu();
                 break;
             }
+
+#ifdef NMRF_HAT
+            // IR Remote - raw capture & replay (HAT only, index 5 since it's
+            // inserted right before "Back")
+            if (current_submenu_index == 5) {
+                irRemoteScreen();
+                returnToSubmenu();
+                break;
+            }
+#endif
 
             // Serial Monitor - launch UART terminal
             if (current_submenu_index == 0) {

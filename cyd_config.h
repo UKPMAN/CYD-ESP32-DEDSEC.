@@ -292,6 +292,21 @@
 #define NRF24_MISO      RADIO_SPI_MISO
 
 // ═══════════════════════════════════════════════════════════════════════════
+// IR CONTROLLER (NM-RF-HAT only — DIP switch position 4)
+// ═══════════════════════════════════════════════════════════════════════════
+// Confirmed from NM-Tech's own NM-RF-HAT manual: the hat's IR LED + 38kHz
+// demodulator (IRM-36381) share the SAME two GPIOs as the CC1101/NRF24
+// radios — the DIP switch reroutes them in hardware, not in software.
+//   IR TX Pin = GPIO 22  (same pin as CC1101_GDO0 / NRF24_CE)
+//   IR RX Pin = GPIO 27  (same pin as CC1101_CS  / NRF24_CSN)
+// Only meaningful with DIP switch position 4 ON — this is not a separate
+// set of wires, just an alternate use of the pair the hat already exposes.
+#ifdef NMRF_HAT
+  #define IR_TX_PIN     22
+  #define IR_RX_PIN     27
+#endif
+
+// ═══════════════════════════════════════════════════════════════════════════
 // PN532 NFC/RFID MODULE (13.56 MHz)
 // ═══════════════════════════════════════════════════════════════════════════
 //
