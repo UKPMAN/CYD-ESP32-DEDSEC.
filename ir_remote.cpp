@@ -23,6 +23,7 @@
 #include <IRsend.h>
 #include <IRutils.h>
 #include <SD.h>
+#include "skull_bg.h"
 
 #include "utils.h"
 #include "shared.h"
